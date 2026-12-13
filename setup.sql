@@ -33,3 +33,5 @@ using (public.is_admin()) with check (public.is_admin());
 
 -- Ensure directory country column exists without removing existing data.
 alter table public.creator_profiles add column if not exists country text;
+
+alter table public.creator_applications add column if not exists intro_video_url text;
