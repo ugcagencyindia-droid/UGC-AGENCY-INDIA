@@ -62,6 +62,17 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
 .directory-pagination button:hover:not(:disabled),.directory-pagination button.active{border-color:var(--gold);color:var(--gold2)}
 .directory-pagination button:disabled{opacity:.35;cursor:not-allowed}
 .directory-page-info{color:var(--muted);font-size:11px;padding:0 8px}
+.directory-hint{display:none;color:var(--muted);font-size:10px;letter-spacing:.08em;margin:0 0 12px}
+.directory-hint span{color:var(--gold2);font-size:15px;margin-left:5px}
+@media(max-width:640px){
+ .directory-hint{display:block}
+ .directory-grid{display:flex;gap:12px;overflow-x:auto;overflow-y:hidden;padding:2px 2px 14px;scroll-snap-type:x mandatory;scroll-padding:2px;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+ .directory-grid::-webkit-scrollbar{height:3px}
+ .directory-grid::-webkit-scrollbar-thumb{background:rgba(197,164,106,.55);border-radius:10px}
+ .directory-grid .creator-card{flex:0 0 min(82vw,330px);scroll-snap-align:start}
+ .directory-grid .creator-media{height:190px}
+ .directory-pagination{margin-top:16px}
+}
 
 </style>
 </head>
@@ -79,9 +90,9 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
 </div></section>
 <div class="stats"><div class="wrap stats-grid"><div class="stat"><strong id="creatorCount">—</strong><span>Published creators</span></div><div class="stat"><strong>Worldwide</strong><span>Creator network</span></div><div class="stat"><strong>Creator-first</strong><span>Every collaboration</span></div></div></div>
 <section class="section" id="creators"><div class="wrap">
-<div class="section-head"><div><div class="eyebrow">Meet the talent</div><h2 class="serif">Creators worth<br>discovering.</h2></div><p>Find the right voice for your next campaign. Explore our growing network by name, location or content niche.</p></div>
+<div class="section-head"><div><div class="eyebrow">Creator directory</div><h2 class="serif">Discover creators.</h2></div><p>Find the right voice for your next campaign. Explore our growing network by name, location or content niche.</p></div>
 <div class="creator-tools"><input class="control" id="searchCreators" type="search" placeholder="Search creators, niches or city…"><select class="control" id="filterCountry"><option value="">All countries</option></select><select class="control" id="filterNiche"><option value="">All niches</option></select></div>
-<div class="directory-grid" id="directory"><div class="empty">Loading creator directory…</div></div>
+<p class="directory-hint">Swipe to explore creator profiles <span aria-hidden="true">→</span></p><div class="directory-grid" id="directory"><div class="empty">Loading creator directory…</div></div>
 <div class="directory-pagination" id="directoryPagination" aria-label="Creator directory pages"></div>
 </div></section>
 <section class="section" id="about" style="background:#151512;border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Simple by design</div><h2 class="serif">Good content.<br>Clear collaboration.</h2></div><p>We make creator discovery and brand collaboration feel straightforward, thoughtful and human.</p></div><div class="stats-grid" style="padding:0"><div class="stat"><strong>01</strong><span>Discover the right creator</span><p class="muted" style="font-size:12px">Explore profiles and find a style that fits your brand.</p></div><div class="stat"><strong>02</strong><span>Share your brief</span><p class="muted" style="font-size:12px">Tell us about your product, campaign and content needs.</p></div><div class="stat"><strong>03</strong><span>Make something real</span><p class="muted" style="font-size:12px">We coordinate the next steps with the selected creator.</p></div></div></div></section>
