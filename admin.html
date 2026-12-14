@@ -7,6 +7,39 @@
 .btn{padding:12px 18px;background:var(--gold);color:#171611;border:0;font-weight:bold;cursor:pointer}.btn.secondary{background:#302e27;color:#f1eee5;border:1px solid var(--line)}
 .row{display:flex;justify-content:space-between;gap:15px;align-items:center;border-bottom:1px solid var(--line);padding:13px 0}.small{font-size:12px;color:var(--muted)}.hidden{display:none}.full{grid-column:1/-1}
 a{color:var(--gold)}summary{color:var(--gold2,#e2c995)}@media(max-width:650px){.grid{grid-template-columns:1fr}.full{grid-column:auto}.row{display:block}}
+
+/* Cross-device admin layout */
+html{scroll-behavior:smooth}
+body{overflow-x:hidden;padding-bottom:env(safe-area-inset-bottom)}
+.wrap{width:min(1050px,100% - 32px);margin:clamp(16px,4vw,35px) auto;padding:0}
+.panel{min-width:0;overflow-wrap:anywhere}
+.grid>*{min-width:0}
+.field{display:block;max-width:100%;min-width:0;border-radius:0}
+textarea.field{resize:vertical}
+.row{flex-wrap:wrap;min-width:0}
+.row>div{min-width:0;overflow-wrap:anywhere}
+.row button{margin:4px 3px 4px 0;min-height:42px}
+.btn{min-height:42px;touch-action:manipulation}
+a{overflow-wrap:anywhere}
+@media(max-width:760px){
+ .wrap{width:calc(100% - 28px);margin:18px auto}
+ h1{font-size:clamp(30px,7vw,42px)}
+ .panel{padding:16px;margin:13px 0}
+ .grid{grid-template-columns:minmax(0,1fr)}
+ .full{grid-column:auto}
+ .row{display:flex;align-items:flex-start}
+ .row>div:first-child{flex:1 1 100%}
+ .row>div:last-child{flex:1 1 100%}
+ .row button{max-width:100%}
+}
+@media(max-width:420px){
+ .wrap{width:calc(100% - 20px)}
+ .panel{padding:13px}
+ .btn{padding:11px 13px;font-size:13px}
+ .field{padding:11px;font-size:16px}
+ .row{gap:8px}
+}
+
 </style></head><body><div class="wrap"><p><a href="index.html">← View website</a></p><h1>Admin dashboard</h1><p class="small">Private team access only. Never share your admin login or API secret keys.</p>
 <section id="login" class="panel"><h2>Sign in</h2><div class="grid"><div><label>Email</label><input class="field" id="email" type="email" autocomplete="username"></div><div><label>Password</label><input class="field" id="password" type="password" autocomplete="current-password"></div></div><p><button class="btn" id="loginBtn">Sign in</button></p><div id="loginStatus" class="small"></div></section>
 <section id="app" class="hidden"><div class="panel"><div class="row"><h2>Creator applications</h2><button class="btn secondary" id="logoutBtn">Log out</button></div><div class="grid" style="margin:12px 0"><div class="panel"><div class="small">Total applications</div><h2 id="totalApps" style="margin:4px 0">—</h2></div><div class="panel"><div class="small">Awaiting review</div><h2 id="newApps" style="margin:4px 0">—</h2></div></div><input class="field" id="applicationSearch" placeholder="Search by creator, city, email or status" style="margin:8px 0 14px"><div id="applications">Loading…</div></div>
