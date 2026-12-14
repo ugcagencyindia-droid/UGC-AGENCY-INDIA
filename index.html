@@ -56,6 +56,13 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
  .creator-tools input{grid-column:auto}
 }
 
+
+.directory-pagination{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin:26px 0 0}
+.directory-pagination button{background:#191916;color:var(--paper);border:1px solid var(--line);padding:10px 16px;min-height:42px;cursor:pointer;font:inherit;font-size:11px;letter-spacing:.08em}
+.directory-pagination button:hover:not(:disabled),.directory-pagination button.active{border-color:var(--gold);color:var(--gold2)}
+.directory-pagination button:disabled{opacity:.35;cursor:not-allowed}
+.directory-page-info{color:var(--muted);font-size:11px;padding:0 8px}
+
 </style>
 </head>
 <body>
@@ -75,6 +82,7 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
 <div class="section-head"><div><div class="eyebrow">Meet the talent</div><h2 class="serif">Creators worth<br>discovering.</h2></div><p>Find the right voice for your next campaign. Explore our growing network by name, location or content niche.</p></div>
 <div class="creator-tools"><input class="control" id="searchCreators" type="search" placeholder="Search creators, niches or city…"><select class="control" id="filterCountry"><option value="">All countries</option></select><select class="control" id="filterNiche"><option value="">All niches</option></select></div>
 <div class="directory-grid" id="directory"><div class="empty">Loading creator directory…</div></div>
+<div class="directory-pagination" id="directoryPagination" aria-label="Creator directory pages"></div>
 </div></section>
 <section class="section" id="about" style="background:#151512;border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Simple by design</div><h2 class="serif">Good content.<br>Clear collaboration.</h2></div><p>We make creator discovery and brand collaboration feel straightforward, thoughtful and human.</p></div><div class="stats-grid" style="padding:0"><div class="stat"><strong>01</strong><span>Discover the right creator</span><p class="muted" style="font-size:12px">Explore profiles and find a style that fits your brand.</p></div><div class="stat"><strong>02</strong><span>Share your brief</span><p class="muted" style="font-size:12px">Tell us about your product, campaign and content needs.</p></div><div class="stat"><strong>03</strong><span>Make something real</span><p class="muted" style="font-size:12px">We coordinate the next steps with the selected creator.</p></div></div></div></section>
 <section class="section" id="join"><div class="wrap split">
@@ -149,6 +157,8 @@ const countries=[...new Set(window.creatorRows.map(x=>x.country).filter(Boolean)
 const allN=[...new Set(window.creatorRows.flatMap(x=>(x.niches&&x.niches.length?x.niches:[x.primary_niche]).filter(Boolean)))].sort();allN.forEach(n=>$('filterNiche').add(new Option(n,n)));
 renderDirectory();
 }
+let directoryPage=1;
+const directoryPageSize=6;
 function renderDirectory(){
 const q=$('searchCreators').value.trim().toLowerCase(),country=$('filterCountry').value,niche=$('filterNiche').value;
 const rows=(window.creatorRows||[]).filter(p=>{
@@ -156,17 +166,32 @@ const ns=p.niches&&p.niches.length?p.niches:[p.primary_niche||''];
 const text=[p.full_name,p.city,p.state,p.country,p.primary_niche,...ns].join(' ').toLowerCase();
 return (!q||text.includes(q))&&(!country||p.country===country)&&(!niche||ns.includes(niche));
 });
-if(!rows.length){$('directory').innerHTML='<div class="empty">No creators match those filters yet. Try another search.</div>';return;}
-$('directory').innerHTML=rows.map(p=>{
+const pages=Math.max(1,Math.ceil(rows.length/directoryPageSize));
+directoryPage=Math.min(directoryPage,pages);
+const pageRows=rows.slice((directoryPage-1)*directoryPageSize,directoryPage*directoryPageSize);
+if(!rows.length){
+$('directory').innerHTML='<div class="empty">No creators match those filters yet. Try another search.</div>';
+$('directoryPagination').innerHTML='';
+return;
+}
+$('directory').innerHTML=pageRows.map(p=>{
 const loc=[p.city,p.state,p.country].filter(Boolean).join(', ');
-const initials=(p.full_name||'UG').split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase();
+const initials=(p.full_name||'UG').split(/\\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase();
 const media=p.intro_video_url?'<video controls preload="metadata" playsinline src="'+esc(p.intro_video_url)+'"></video>':(p.profile_image_url?'<img loading="lazy" src="'+esc(p.profile_image_url)+'" alt="'+esc(p.full_name)+'">':'<div class="creator-placeholder">'+esc(initials)+'</div>');
 const tags=(p.niches&&p.niches.length?p.niches:[p.primary_niche||'UGC Creator']).slice(0,3).map(n=>'<span class="chip">'+esc(n)+'</span>').join('');
 const links=p.instagram_url?'<a href="'+esc(p.instagram_url)+'" target="_blank" rel="noopener noreferrer">Instagram profile ↗</a>':'<span>Creator profile</span>';
 return '<article class="creator-card"><div class="creator-media">'+media+'<span class="creator-tag">Featured creator</span></div><div class="creator-body"><h3>'+esc(p.full_name)+'</h3><div class="creator-location">'+esc(loc||'Worldwide')+'</div><div class="chips">'+tags+'</div><div class="creator-link">'+links+'<span>UGC</span></div></div></article>';
 }).join('');
+if(pages<=1){$('directoryPagination').innerHTML='';return;}
+let controls='<button type="button" data-page="'+(directoryPage-1)+'" '+(directoryPage===1?'disabled':'')+'>← Previous</button>';
+controls+='<span class="directory-page-info">Page '+directoryPage+' of '+pages+' · '+rows.length+' creators</span>';
+controls+='<button type="button" data-page="'+(directoryPage+1)+'" '+(directoryPage===pages?'disabled':'')+'>Next →</button>';
+$('directoryPagination').innerHTML=controls;
+$('directoryPagination').querySelectorAll('button[data-page]').forEach(button=>button.addEventListener('click',()=>{
+directoryPage=Number(button.dataset.page);renderDirectory();
+}));
 }
-$('searchCreators').addEventListener('input',renderDirectory);$('filterCountry').addEventListener('change',renderDirectory);$('filterNiche').addEventListener('change',renderDirectory);
+$('searchCreators').addEventListener('input',()=>{directoryPage=1;renderDirectory();});$('filterCountry').addEventListener('change',()=>{directoryPage=1;renderDirectory();});$('filterNiche').addEventListener('change',()=>{directoryPage=1;renderDirectory();});
 $('creatorForm').addEventListener('submit',async function(e){
 e.preventDefault();const status=$('formStatus'),btn=$('submitBtn');
 if(!sb){status.textContent='Application system is temporarily unavailable. Please use the earlier form link below.';return;}
