@@ -176,7 +176,7 @@ return;
 }
 $('directory').innerHTML=pageRows.map(p=>{
 const loc=[p.city,p.state,p.country].filter(Boolean).join(', ');
-const initials=(p.full_name||'UG').split(/\\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase();
+const initials=(p.full_name||'UG').split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase();
 const media=p.intro_video_url?'<video controls preload="metadata" playsinline src="'+esc(p.intro_video_url)+'"></video>':(p.profile_image_url?'<img loading="lazy" src="'+esc(p.profile_image_url)+'" alt="'+esc(p.full_name)+'">':'<div class="creator-placeholder">'+esc(initials)+'</div>');
 const tags=(p.niches&&p.niches.length?p.niches:[p.primary_niche||'UGC Creator']).slice(0,3).map(n=>'<span class="chip">'+esc(n)+'</span>').join('');
 const links=p.instagram_url?'<a href="'+esc(p.instagram_url)+'" target="_blank" rel="noopener noreferrer">Instagram profile ↗</a>':'<span>Creator profile</span>';
